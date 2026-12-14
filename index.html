@@ -49,7 +49,9 @@
     .game-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 1px solid var(--line); background: #000; }
     .game-video figcaption { margin-top: 8px; font-size: .9rem; color: var(--muted); }
     .game-video a { display: inline-block; padding-block: 8px; color: var(--accent); }
-    .status { display: inline-block; border: 1px solid #596a4b; padding: 3px 13px; color: var(--accent); font-size: .875rem; }
+    /* 2026-12-14: 기존 출시 표시 전체를 Google Play 게임 페이지로 연결. */
+    .status { display: inline-block; border: 1px solid #596a4b; padding: 3px 13px; color: var(--accent); font-size: .875rem; text-decoration: none; }
+    .status:hover, .status:focus-visible { background: var(--accent); color: #101612; }
     h2 { margin: 18px 0; font-size: clamp(2.4rem, 5vw, 4.2rem); letter-spacing: -.055em; line-height: 1.15; font-weight: 600; }
     .body-copy { color: var(--muted); max-width: 520px; word-break: keep-all; }
     /* 2026-11-28: Keep game-specific policy navigation inside the game introduction. */
@@ -107,7 +109,7 @@
           </figure>
           <div class="game-info">
             <!-- 2026-12-14: Android 정식 출시 상태 표시. -->
-            <span class="status" lang="en">Available on Google Play</span>
+            <a class="status" lang="en" href="https://play.google.com/store/apps/details?id=com.BlissKing.IsolationV" target="_blank" rel="noopener noreferrer">Available on Google Play</a>
             <h2 id="game-title"><img src="Title_Eng.png" alt="Find the Virus!" width="902" height="268"></h2>
             <!-- 2026-12-14: 정식 영문 게임 소개를 로고 아래에 표시. -->
             <p class="body-copy" lang="en">
