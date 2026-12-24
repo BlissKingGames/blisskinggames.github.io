@@ -45,7 +45,7 @@
       <tr><td>Login and account</td><td>Game Center linked identifiers, Unity player ID, authentication and session information, installation access proof and device transfer state</td><td>Identify and recover accounts, authenticate requests and prevent unauthorized access</td></tr>
       <tr><td>Profile and rankings</td><td>Nickname, selected country, avatar or profile image thumbnail, grade, results and rank</td><td>Display profiles and rankings and recover server account information</td></tr>
       <tr><td>Play validation</td><td>Issued board, rules version, play session, submission and validation status and results</td><td>Verify results and prevent invalid score submissions</td></tr>
-      <tr><td>In-app purchases</td><td>Product IDs, purchase tokens and transaction identifiers, purchase, refund and acknowledgment status, verification time</td><td>Provide and restore purchases, reflect refunds and prevent duplicate entitlement grants</td></tr>
+      <tr><td>In-app purchases</td><td>Product IDs, purchase tokens and transaction identifiers, subscription periods, renewal, purchase, refund and acknowledgment status, verification time</td><td>Provide and restore purchases, reflect refunds and prevent duplicate entitlement grants</td></tr>
       <tr><td>Optional personal data backup</td><td>Play history, grade progress, registered images, backup code and backup, expiry and restoration state</td><td>Back up and restore device data using the same Game Center account</td></tr>
       <tr><td>Reports and blocking</td><td>Reporter and reported player IDs, reason, time, reported profile snapshot, block list, agreement and moderation history</td><td>Handle reports, manage visibility, protect users and review appeals</td></tr>
       <tr><td>Support</td><td>Email address, message and account verification information you provide</td><td>Respond to support and privacy requests</td></tr>
@@ -56,7 +56,11 @@
       Apple handles payment methods and Apple Accounts under its own services and policies.</p>
       <p>The game does not request GPS location.
       Service providers may process an approximate region derived from an IP address, independently of the country you choose for your profile.</p>
-      <p>When you open the iOS in-game shop, the Google Mobile Ads SDK may preload a Google demo rewarded ad. Accounts with ad testing enabled can watch the ad and receive a reward. We record that reward in the game wallet. Google states that the SDK may process device or app identifiers, approximate location derived from the IP address, ad and app interactions, and performance or crash information to request and show ads, measure performance, and diagnose issues. See <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">Google Mobile Ads iOS data disclosure</a> for details.</p>
+      <!-- Build 54: describe live rewarded ads and server verification on both platforms. -->
+      <h3>Rewarded ads and your choices</h3>
+      <p>We use Google Mobile Ads (AdMob) to provide optional rewarded ads. After checking your privacy choices, the app may prepare an ad in the lobby or shop. Google may process IP addresses and approximate location, device or app identifiers, interactions with the app and ads, and performance and crash data for ad delivery, measurement, diagnostics and fraud prevention. See <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">Google’s SDK disclosure</a>.</p>
+      <p>With your permission, the advertising identifier can be used to personalize rewarded ads and measure their effectiveness across apps and websites. You can review tracking permission on the nickname screen, below the ad button or in iOS Settings. If tracking is not allowed, we request non-personalized ads.</p>
+      <p>After you finish an ad, the server checks a reward request identifier and the ad provider’s signed confirmation to prevent duplicate grants. We record the reward in your game wallet. Your privacy choices do not change the reward for a completed and verified ad.</p>
     </section>
 
     <section id="visibility">
@@ -143,6 +147,7 @@
       Do not email your Apple Account password, authentication tokens or backup restoration code.</p>
       <p>In Find the Virus, open Settings → Account Management → Delete and select Continue. Review the consequences, select Submit Request, and authenticate the Game Center account linked to your game. Keep your receipt number. After operator review, game access is blocked and deletion is processed after a seven-day grace period. <a href="../account-deletion/ios-en.html">Delete your iOS game account</a></p>
       <p>App Store subscriptions keep renewing until cancelled through the Apple Account used for purchase. <a href="https://apps.apple.com/account/subscriptions">Manage App Store subscriptions</a></p>
+      <p>Please review the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard Terms of Use (EULA)</a> for the terms governing your use of the app.</p>
       <p>The scope includes the game authentication account, profile and thumbnail, rankings and play data, personal backups and codes, purchase-access links, and related report and block data.
       We also remove account data from operator recovery copies and account identifiers from management audits.
       Deleted records and images cannot be recovered, and reconnecting purchase access may be difficult.</p>
