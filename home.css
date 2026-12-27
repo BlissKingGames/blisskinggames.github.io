@@ -33,7 +33,8 @@ h1 { max-width: 960px; margin: 0; font-size: clamp(3.1rem, 8vw, 6.5rem); line-he
 h1:lang(en) { max-width: 100%; font-size: clamp(2.1rem, 7.6vw, 6.25rem); }
 .hero-copy { max-width: 560px; margin: 36px 0 0; color: var(--muted); font-size: 1.1rem; word-break: keep-all; }
 .section { border-top: 1px solid var(--line); padding-block: 56px 72px; }
-.section-label { margin: 0 0 32px; color: var(--muted); font-size: .875rem; letter-spacing: .1em; }
+/* 2026-12-27: 한글·영문 게임 소개, 블리스킹 소개, 문의의 크기와 굵기를 통일합니다. */
+.section-label { margin: 0 0 32px; color: var(--muted); font-size: 1rem; font-weight: 700; letter-spacing: .1em; }
 /* 2026-12-14: PC에서 소개 글의 시작 위치를 유지하고 열 사이 여백만큼 영상을 확대. */
 /* 2026-12-14: 영상과 개발 상태 표시의 윗선을 맞추고 정식 로고의 왼쪽 투명 여백(26/902)을 보정. */
 .game { display: grid; grid-template-columns: 1.17fr 1fr; align-items: start; gap: 32px; }
@@ -44,26 +45,58 @@ h1:lang(en) { max-width: 100%; font-size: clamp(2.1rem, 7.6vw, 6.25rem); }
 html:lang(ko) .game-info h2 img { transform: translateX(-5.54%); }
 .game-info .body-copy { margin: 0; }
 /* 2026-12-14: 게임 소개의 왼쪽 영역에 16:9 플레이 영상과 YouTube 바로가기 배치. */
+/* 2026-12-27: 설명을 게임 소개 제목 아래에 두고 영상과 스토어 버튼의 윗선을 맞춥니다. */
+/* 2026-12-27: 게임 소개와 OUR GAME의 크기와 굵기를 하단 Google Play 표기에 맞춥니다. */
+#game > .section-label { margin-bottom: 0; }
 .game-video { margin: 0; min-width: 0; }
-.game-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 1px solid var(--line); background: #000; }
-.game-video figcaption { margin-top: 8px; font-size: .9rem; color: var(--muted); }
+.game-video figcaption { margin-bottom: 4px; font-size: .9rem; color: var(--muted); }
 .game-video a { display: inline-block; padding-block: 8px; color: var(--accent); }
+.game-video iframe { display: block; width: 100%; min-width: 0; aspect-ratio: 16 / 9; min-height: 200px; border: 1px solid var(--line); background: #000; }
+@media (min-width: 701px) {
+  .game { row-gap: 0; }
+  .game-video { display: contents; }
+  .game-video figcaption { grid-column: 1 / -1; }
+}
 /* 2026-12-14: 기존 출시 표시 전체를 Google Play 게임 페이지로 연결. */
 /* 2026-12-14: 두 스토어 버튼의 폭을 맞추고 활성 링크에만 강조 효과를 적용. */
-.store-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
-.store-buttons > * { min-width: 8.25rem; padding: 3px 12px; border: 1px solid #596a4b; background: transparent; color: var(--accent); font: inherit; font-size: .875rem; text-align: center; text-decoration: none; }
-.store-buttons a:hover, .store-buttons a:focus-visible { background: var(--accent); color: #101612; }
-.store-buttons button:disabled { border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+/* 2026-12-27: 영상 상단에 두 스토어를 맞추고 공간이 부족할 때만 다음 줄로 넘깁니다. */
+.store-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; max-width: 100%; }
+.store-buttons button:disabled {
+  display: grid;
+  place-content: center;
+  gap: 2px;
+  width: 170px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid #929692;
+  border-radius: 8px;
+  background: #050706;
+  color: var(--muted);
+  font: 500 .75rem/1.15 system-ui, -apple-system, "Segoe UI", sans-serif;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.store-buttons button span:first-child { color: var(--paper); font-size: 1.125rem; font-weight: 600; }
+/* 한글과 영문 PNG의 투명 여백이 달라 실제 배지 높이가 각각 52px이 되도록 원본 비율로 표시합니다. */
+.store-buttons a { display: grid; place-content: center; width: 175px; height: 52px; overflow: hidden; }
+.store-buttons img { display: block; width: 175px; height: auto; }
+.store-buttons:lang(en) img { width: 200px; }
 h2 { margin: 18px 0; font-size: clamp(2.4rem, 5vw, 4.2rem); letter-spacing: -.055em; line-height: 1.15; font-weight: 600; }
 .body-copy { color: var(--muted); max-width: 520px; word-break: keep-all; }
 /* 2026-11-28: Keep game-specific policy navigation inside the game introduction. */
 /* 2026-12-24: 최대 1160px인 본문 오른쪽 여백을 링크에만 사용하고 화면 끝에 20px을 남깁니다. */
-.game-links {
-  margin: 24px 0 0;
-  width: max-content;
-  max-width: calc(100% + max(0px, 50vw - 600px));
+/* 2026-12-27: 영상과 소개를 합친 전체 폭을 사용하고, 공간이 부족하면 플랫폼 단위로 줄을 바꿉니다. */
+#game { padding-bottom: 12px; }
+/* 2026-12-27: 정책 링크 위와 플랫폼 사이의 선을 빼고 여백으로 구분합니다. */
+.game-links { display: flex; flex-wrap: wrap; gap: 0 40px; margin-top: 12px; }
+.game-links p { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 0; }
+.game-links a { position: relative; word-break: keep-all; padding-block: 10px; color: var(--accent); font-size: 1rem; }
+.game-links a::before { content: ""; position: absolute; left: -8px; top: 50%; width: 2px; height: 2px; border-radius: 50%; background: var(--paper); }
+@media (max-width: 700px) {
+  .game-links { row-gap: 12px; }
+  .game-links p, .game-links strong { flex-basis: 100%; }
+  .game-links a::before { display: none; }
 }
-.game-links a { display: inline-block; max-width: 100%; word-break: keep-all; padding-block: 10px; color: var(--accent); font-size: 1rem; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
 h3 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.4; word-break: keep-all; }
 .about p { margin-top: 0; }

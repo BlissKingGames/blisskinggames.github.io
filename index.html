@@ -50,18 +50,25 @@
         <p class="section-label">게임 소개</p>
         <div class="game">
           <figure class="game-video">
+            <!-- 2026-12-27: 영상 설명과 YouTube 바로가기를 플레이어 위에 배치합니다. -->
+            <figcaption>게임 플레이 영상 · QHD &nbsp; <a href="https://youtu.be/wKEShptu65w" target="_blank" rel="noopener noreferrer">YouTube에서 보기 <span aria-hidden="true">↗</span></a></figcaption>
             <iframe src="https://www.youtube-nocookie.com/embed/wKEShptu65w"
               title="Find the Virus! 튜토리얼 및 게임 플레이 영상"
               loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
               allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-            <figcaption>게임 플레이 영상 · QHD &nbsp; <a href="https://youtu.be/wKEShptu65w" target="_blank" rel="noopener noreferrer">YouTube에서 보기 <span aria-hidden="true">↗</span></a></figcaption>
           </figure>
           <div class="game-info">
             <!-- 2026-12-14: Android 정식 출시 상태 표시. -->
             <div class="store-buttons">
-              <a href="https://play.google.com/store/apps/details?id=com.BlissKing.IsolationV" target="_blank" rel="noopener noreferrer">Google Play</a>
+              <!-- 2026-12-27: App Store는 출시 예정으로 표시하고 Google Play만 공식 배지로 연결합니다. -->
               <!-- 2026-12-14: iOS 승인 후 공개 App Store 링크로 교체. -->
-              <button type="button" disabled title="출시 예정" aria-label="iOS App Store 출시 예정">iOS App Store</button>
+              <button type="button" disabled>
+                <span lang="en">App Store</span>
+                <span>출시 예정</span>
+              </button>
+              <a href="https://play.google.com/store/apps/details?id=com.BlissKing.IsolationV" target="_blank" rel="noopener noreferrer">
+                <img src="GooglePlay_Kor.png" alt="Google Play에서 다운로드" width="646" height="250">
+              </a>
             </div>
             <h2 id="game-title"><img src="Title_Kor.png" alt="바이러스를 찾아라!" width="902" height="268"></h2>
             <!-- 2026-12-14: 정식 영문 게임 소개를 로고 아래에 표시. -->
@@ -70,12 +77,24 @@
               지뢰찾기에서 영감을 받은 논리 퍼즐 게임입니다.<br>
               숫자를 단서로 정사각형과 육각형 보드에 숨은 바이러스를 찾아 격리하세요.
             </p>
-            <!-- 2026-11-28: Add the policy entry below the game description; target index.html explicitly for local file previews. -->
-            <p class="game-links">
-              <strong lang="en">Google Play</strong> · <a href="find-the-virus/privacy/index.html">개인정보처리방침</a> · <a href="find-the-virus/terms/index.html">이용약관</a> · <a href="find-the-virus/account-deletion/index.html">계정·데이터 삭제 신청</a><br>
-              <strong lang="en">iOS</strong> · <a href="find-the-virus/privacy/ios.html">개인정보처리방침</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">이용약관(EULA)</a> · <a href="find-the-virus/account-deletion/ios.html">계정·데이터 삭제 안내</a> · <a href="https://find-the-virus-deletion-status.flaredcoral1.chatgpt.site/">삭제 완료 조회</a>
-            </p>
           </div>
+        </div>
+        <!-- 2026-11-28: Add the policy entry below the game description; target index.html explicitly for local file previews. -->
+        <!-- 2026-12-27: 영상과 게임 소개 아래에서 스토어 배지와 같은 순서로 정책 링크를 표시합니다. -->
+        <div class="game-links">
+          <p>
+            <strong lang="en">iOS</strong>
+            <a href="find-the-virus/privacy/ios.html">개인정보처리방침</a>
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">이용약관(EULA)</a>
+            <a href="find-the-virus/account-deletion/ios.html">계정·데이터 삭제 안내</a>
+            <a href="https://find-the-virus-deletion-status.flaredcoral1.chatgpt.site/">삭제 완료 조회</a>
+          </p>
+          <p>
+            <strong lang="en">Google Play</strong>
+            <a href="find-the-virus/privacy/index.html">개인정보처리방침</a>
+            <a href="find-the-virus/terms/index.html">이용약관</a>
+            <a href="find-the-virus/account-deletion/index.html">계정·데이터 삭제 신청</a>
+          </p>
         </div>
       </section>
       <section class="section" id="about" aria-labelledby="about-title">
