@@ -61,26 +61,13 @@ html:lang(ko) .game-info h2 img { transform: translateX(-5.54%); }
 /* 2026-12-14: 두 스토어 버튼의 폭을 맞추고 활성 링크에만 강조 효과를 적용. */
 /* 2026-12-27: 영상 상단에 두 스토어를 맞추고 공간이 부족할 때만 다음 줄로 넘깁니다. */
 .store-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; max-width: 100%; }
-.store-buttons button:disabled {
-  display: grid;
-  place-content: center;
-  gap: 2px;
-  width: 170px;
-  height: 52px;
-  padding: 0;
-  border: 1px solid #929692;
-  border-radius: 8px;
-  background: #050706;
-  color: var(--muted);
-  font: 500 .75rem/1.15 system-ui, -apple-system, "Segoe UI", sans-serif;
-  opacity: 1;
-  cursor: not-allowed;
-}
-.store-buttons button span:first-child { color: var(--paper); font-size: 1.125rem; font-weight: 600; }
 /* 한글과 영문 PNG의 투명 여백이 달라 실제 배지 높이가 각각 52px이 되도록 원본 비율로 표시합니다. */
 .store-buttons a { display: grid; place-content: center; width: 175px; height: 52px; overflow: hidden; }
 .store-buttons img { display: block; width: 175px; height: auto; }
 .store-buttons:lang(en) img { width: 200px; }
+/* 2026-12-29: 기존 버튼 폭을 유지하고 Apple 공식 배지를 왼쪽에 원본 비율로 표시합니다. */
+.store-buttons .app-store { width: 170px; justify-content: start; }
+.store-buttons .app-store img { display: block; width: auto; height: 52px; }
 h2 { margin: 18px 0; font-size: clamp(2.4rem, 5vw, 4.2rem); letter-spacing: -.055em; line-height: 1.15; font-weight: 600; }
 .body-copy { color: var(--muted); max-width: 520px; word-break: keep-all; }
 /* 2026-11-28: Keep game-specific policy navigation inside the game introduction. */
